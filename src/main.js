@@ -133,10 +133,7 @@ function init() {
       bridge.send('complete');
       finished = true;
       clearTimeout(failSafeId);
-      setTimeout(() => {
-        cleanup();
-        navigateToSite();
-      }, 200);
+      cleanup();
     },
   });
 
@@ -147,10 +144,8 @@ function init() {
     timeline?.progress(1);
     timeline?.pause();
     bridge.send('skip');
-    setTimeout(() => {
-      cleanup();
-      navigateToSite();
-    }, 100);
+    cleanup();
+    navigateToSite();
   }, { once: true });
 
   window.addEventListener('resize', onResize);
